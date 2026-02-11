@@ -51,3 +51,17 @@ Built with React Three Fiber, Framer Motion, and Three.js.
 - **Click** or **Space** - Next scene
 - **Left Arrow** - Previous scene
 - **Mouse movement** - Interact with light and particles
+
+## Additional Documentation
+
+This repository also contains a complete system specification package for **Reality Dashboard**:
+
+- `docs/reality-dashboard/README.md`
+- `docs/reality-dashboard/architecture-prompt.txt`
+- `docs/reality-dashboard/api-spec.md`
+- `docs/reality-dashboard/indicator-schema.json`
+- `docs/reality-dashboard/indicator-definitions.json`
+- `docs/reality-dashboard/mvp-plan.md`
+- `docs/reality-dashboard/database-ddl.sql`
+- `docs/reality-dashboard/backend-blueprint.md`
+- `docs/reality-dashboard/frontend-blueprint.md`

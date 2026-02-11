@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reality-dashboard.local/schemas/indicator-definition.json",
+  "title": "IndicatorDefinition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "domain",
+    "description",
+    "formula",
+    "sources",
+    "normalization",
+    "status_logic",
+    "trend_windows",
+    "interpretation",
+    "limitations",
+    "links"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "economy",
+        "finance",
+        "geopolitics",
+        "energy",
+        "society",
+        "meta"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 5
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "url",
+          "frequency"
+        ],
+        "properties": {
+          "name": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["api", "market", "osint", "index", "text"]
+          },
+          "url": {
+            "type": ["string", "null"]
+          },
+          "frequency": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly", "quarterly"]
+          }
+        }
+      }
+    },
+    "normalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "params"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["minmax", "zscore", "percentile", "custom"]
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    },
+    "status_logic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["green", "yellow", "red"],
+      "properties": {
+        "green": { "$ref": "#/$defs/range" },
+        "yellow": { "$ref": "#/$defs/range" },
+        "red": { "$ref": "#/$defs/range" }
+      }
+    },
+    "trend_windows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["7d", "30d", "90d"]
+      }
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 5
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 5
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["influences", "influenced_by"],
+      "properties": {
+        "influences": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "influenced_by": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "type": "number", "minimum": 0, "maximum": 100 },
+        "max": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}
