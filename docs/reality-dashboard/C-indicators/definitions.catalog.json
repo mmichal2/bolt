@@ -1,0 +1,146 @@
+{
+  "version": "1.0.0",
+  "description": "Starter catalog of 20 indicators. Each full definition should conform to schema.json.",
+  "indicators": [
+    {
+      "id": "inflation_pressure",
+      "name": "Inflation Pressure Index",
+      "domain": "economy",
+      "description": "Global inflation pressure from consumer/producer prices, expectations, wages, and commodities.",
+      "formula": "weighted blend of CPI, PPI, expectations, commodities, wages"
+    },
+    {
+      "id": "consumer_stress",
+      "name": "Consumer Stress Index",
+      "domain": "economy",
+      "description": "Pressure on household budgets and real purchasing power.",
+      "formula": "weighted blend of real income, debt burden, essentials inflation, confidence"
+    },
+    {
+      "id": "job_market_tightness",
+      "name": "Job Market Tightness",
+      "domain": "economy",
+      "description": "Supply-demand imbalance in labor markets.",
+      "formula": "vacancies/unemployed ratio + quits + wage acceleration"
+    },
+    {
+      "id": "growth_momentum",
+      "name": "Growth Momentum",
+      "domain": "economy",
+      "description": "Current trajectory of macro growth.",
+      "formula": "PMI trend + industrial output + retail + nowcast revision"
+    },
+    {
+      "id": "systemic_risk",
+      "name": "Systemic Risk Index",
+      "domain": "finance",
+      "description": "Cross-market fragility and contagion potential.",
+      "formula": "credit stress + funding stress + correlation spike + liquidity stress"
+    },
+    {
+      "id": "market_volatility",
+      "name": "Market Volatility Index",
+      "domain": "finance",
+      "description": "Aggregate volatility and volatility-of-volatility across major asset classes.",
+      "formula": "weighted blend of VIX, MOVE, FX vol, rates vol, vol-of-vol"
+    },
+    {
+      "id": "financial_stress",
+      "name": "Financial Stress Index",
+      "domain": "finance",
+      "description": "Broad stress in funding and risk markets.",
+      "formula": "interbank spreads + CDS + HY spreads + liquidity proxies"
+    },
+    {
+      "id": "capital_flow",
+      "name": "Capital Flow Index",
+      "domain": "finance",
+      "description": "Direction and stability of cross-border and risk-on/risk-off flows.",
+      "formula": "EM/DM flow mix + FX pressure + safe-haven concentration"
+    },
+    {
+      "id": "geopolitical_tension",
+      "name": "Geopolitical Tension Index",
+      "domain": "geopolitics",
+      "description": "Conflict, sanctions, escalation, and instability events.",
+      "formula": "event severity score with recency decay"
+    },
+    {
+      "id": "global_stability",
+      "name": "Global Stability Score",
+      "domain": "geopolitics",
+      "description": "Inverse stress score for geopolitical coherence and predictability.",
+      "formula": "100 - normalized tension - supply disruption shock"
+    },
+    {
+      "id": "supply_chain_pressure",
+      "name": "Supply Chain Pressure Index",
+      "domain": "geopolitics",
+      "description": "Operational strain in transport and delivery networks.",
+      "formula": "shipping cost + congestion + delivery delays + rerouting penalties"
+    },
+    {
+      "id": "energy_stress",
+      "name": "Energy Stress Index",
+      "domain": "energy",
+      "description": "Price and availability pressure in energy markets.",
+      "formula": "oil/gas/electricity pressure + inventory tightness + outage risk"
+    },
+    {
+      "id": "resource_availability",
+      "name": "Resource Availability Index",
+      "domain": "energy",
+      "description": "Availability and resilience of critical commodities and materials.",
+      "formula": "inventory cover + production trend + bottleneck intensity"
+    },
+    {
+      "id": "climate_impact",
+      "name": "Climate Impact Index",
+      "domain": "energy",
+      "description": "Physical climate stress and climate-linked disruption to systems.",
+      "formula": "extreme-event anomaly + adaptation gap + exposure score"
+    },
+    {
+      "id": "social_sentiment",
+      "name": "Social Sentiment Index",
+      "domain": "society",
+      "description": "Aggregate social mood from text and event signals.",
+      "formula": "sentiment NLP blend with toxicity/polarization adjustments"
+    },
+    {
+      "id": "trust_stability",
+      "name": "Trust and Stability Index",
+      "domain": "society",
+      "description": "Institutional trust and social cohesion signal.",
+      "formula": "trust survey + institutional performance + unrest penalty"
+    },
+    {
+      "id": "ai_disruption",
+      "name": "AI Disruption Index",
+      "domain": "society",
+      "description": "Short-term disruption from AI adoption and labor displacement.",
+      "formula": "automation exposure + policy readiness gap + transition friction"
+    },
+    {
+      "id": "innovation_momentum",
+      "name": "Innovation Momentum",
+      "domain": "society",
+      "description": "Innovation pipeline intensity and diffusion speed.",
+      "formula": "R&D trend + patent velocity + adoption diffusion score"
+    },
+    {
+      "id": "global_stress_index",
+      "name": "Global Stress Index",
+      "domain": "meta",
+      "description": "Aggregate world stress level from domain indicators.",
+      "formula": "weighted sum of domain composites + cross-domain covariance penalty"
+    },
+    {
+      "id": "decision_weather",
+      "name": "Decision Weather Index",
+      "domain": "meta",
+      "description": "Decision quality climate adjusted by uncertainty and volatility.",
+      "formula": "base confidence - volatility penalty - regime-shift uncertainty"
+    }
+  ]
+}
