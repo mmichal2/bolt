@@ -1,0 +1,600 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-02-11T00:00:00Z",
+  "indicators": [
+    {
+      "id": "inflation_pressure",
+      "name": "Inflation Pressure Index",
+      "domain": "economy",
+      "description": "Measures current inflationary pressure in the global economy.",
+      "formula": "IPI = 0.30*CPI_dev + 0.20*PPI_dev + 0.20*inflation_expectations + 0.20*commodity_inflation + 0.10*wage_pressure",
+      "sources": [
+        { "name": "CPI", "type": "api", "url": "https://example.com/cpi", "frequency": "monthly" },
+        { "name": "PPI", "type": "api", "url": "https://example.com/ppi", "frequency": "monthly" },
+        { "name": "Inflation Expectations", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Commodities Basket", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Wage Growth", "type": "api", "url": "https://example.com/wages", "frequency": "monthly" }
+      ],
+      "normalization": {
+        "method": "custom",
+        "params": { "target_cpi": 2.0, "scale_min": 0, "scale_max": 100 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate stronger inflation pressure and reduced policy flexibility.",
+      "limitations": "Does not fully capture asset inflation and local fiscal shocks.",
+      "links": {
+        "influences": ["global_stress_index", "decision_weather", "consumer_stress"],
+        "influenced_by": []
+      }
+    },
+    {
+      "id": "consumer_stress",
+      "name": "Consumer Stress Index",
+      "domain": "economy",
+      "description": "Estimates financial stress experienced by households.",
+      "formula": "CSI = 0.30*real_wage_erosion + 0.25*debt_service_ratio + 0.25*delinquency_rate + 0.20*essentials_inflation",
+      "sources": [
+        { "name": "Household Debt Service", "type": "api", "url": "https://example.com/debt-service", "frequency": "quarterly" },
+        { "name": "Consumer Delinquency", "type": "api", "url": "https://example.com/delinquency", "frequency": "monthly" },
+        { "name": "Real Wage Growth", "type": "api", "url": "https://example.com/real-wages", "frequency": "monthly" },
+        { "name": "Essentials Inflation", "type": "index", "url": null, "frequency": "monthly" }
+      ],
+      "normalization": {
+        "method": "percentile",
+        "params": { "lookback_days": 1825 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate household-level fragility and potential demand slowdown.",
+      "limitations": "Lagging macro datasets can delay turning points.",
+      "links": {
+        "influences": ["global_stress_index", "decision_weather"],
+        "influenced_by": ["inflation_pressure", "job_market_tightness"]
+      }
+    },
+    {
+      "id": "job_market_tightness",
+      "name": "Job Market Tightness",
+      "domain": "economy",
+      "description": "Measures labor market imbalance between demand and supply.",
+      "formula": "JMT = 0.40*vacancy_to_unemployment + 0.25*wage_acceleration + 0.20*quit_rate + 0.15*participation_gap_inverse",
+      "sources": [
+        { "name": "Job Openings", "type": "api", "url": "https://example.com/openings", "frequency": "monthly" },
+        { "name": "Unemployment Rate", "type": "api", "url": "https://example.com/unemployment", "frequency": "monthly" },
+        { "name": "Labor Force Participation", "type": "api", "url": "https://example.com/lfp", "frequency": "monthly" },
+        { "name": "Average Hourly Earnings", "type": "api", "url": "https://example.com/ahe", "frequency": "monthly" }
+      ],
+      "normalization": {
+        "method": "zscore",
+        "params": { "clip_std": 3 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate an overheated labor market and wage inflation risk.",
+      "limitations": "Survey revisions can materially alter prints.",
+      "links": {
+        "influences": ["inflation_pressure", "growth_momentum", "global_stress_index"],
+        "influenced_by": []
+      }
+    },
+    {
+      "id": "growth_momentum",
+      "name": "Growth Momentum",
+      "domain": "economy",
+      "description": "Captures speed and breadth of current economic growth impulse.",
+      "formula": "GM = 0.35*PMI_new_orders + 0.25*industrial_production + 0.20*retail_sales + 0.20*export_volume",
+      "sources": [
+        { "name": "PMI New Orders", "type": "index", "url": null, "frequency": "monthly" },
+        { "name": "Industrial Production", "type": "api", "url": "https://example.com/ip", "frequency": "monthly" },
+        { "name": "Retail Sales", "type": "api", "url": "https://example.com/retail", "frequency": "monthly" },
+        { "name": "Global Trade Volumes", "type": "index", "url": null, "frequency": "monthly" }
+      ],
+      "normalization": {
+        "method": "minmax",
+        "params": { "lookback_days": 3650 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate stronger growth momentum; abrupt declines are early warnings.",
+      "limitations": "Composite can smooth over regional divergence.",
+      "links": {
+        "influences": ["capital_flow", "global_stress_index", "decision_weather"],
+        "influenced_by": ["job_market_tightness", "supply_chain_pressure"]
+      }
+    },
+    {
+      "id": "systemic_risk",
+      "name": "Systemic Risk Index",
+      "domain": "finance",
+      "description": "Tracks instability risk across banks, funding and leverage channels.",
+      "formula": "SRI = 0.30*bank_cds + 0.25*interbank_spread + 0.25*funding_stress + 0.20*leverage_proxy",
+      "sources": [
+        { "name": "Bank CDS Basket", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Interbank Spreads", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Repo Stress Metrics", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Dealer Leverage Proxy", "type": "index", "url": null, "frequency": "weekly" }
+      ],
+      "normalization": {
+        "method": "percentile",
+        "params": { "lookback_days": 3650 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate increased probability of cross-market contagion.",
+      "limitations": "Off-balance sheet exposures are only partially observable.",
+      "links": {
+        "influences": ["global_stress_index", "decision_weather", "financial_stress"],
+        "influenced_by": ["market_volatility", "capital_flow"]
+      }
+    },
+    {
+      "id": "market_volatility",
+      "name": "Market Volatility Index",
+      "domain": "finance",
+      "description": "Represents implied and realized volatility across major asset classes.",
+      "formula": "MVI = 0.35*VIX + 0.25*MOVE + 0.20*FX_implied_vol + 0.20*commodity_vol",
+      "sources": [
+        { "name": "VIX", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "MOVE", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "G10 FX Volatility", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Commodity Volatility", "type": "market", "url": null, "frequency": "daily" }
+      ],
+      "normalization": {
+        "method": "zscore",
+        "params": { "clip_std": 4 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate unstable pricing and lower market confidence.",
+      "limitations": "Volatility indices can overreact to short-lived options flows.",
+      "links": {
+        "influences": ["systemic_risk", "financial_stress", "global_stress_index"],
+        "influenced_by": []
+      }
+    },
+    {
+      "id": "financial_stress",
+      "name": "Financial Stress Index",
+      "domain": "finance",
+      "description": "Measures broad funding and credit pressure in financial markets.",
+      "formula": "FSI = 0.35*credit_spreads + 0.25*liquidity_stress + 0.20*equity_drawdown + 0.20*rate_shock",
+      "sources": [
+        { "name": "IG/HY Credit Spreads", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Bid-Ask Liquidity Proxies", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Global Equity Drawdown", "type": "index", "url": null, "frequency": "daily" },
+        { "name": "Rates Shock Factor", "type": "market", "url": null, "frequency": "daily" }
+      ],
+      "normalization": {
+        "method": "percentile",
+        "params": { "lookback_days": 2550 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate tighter financing conditions and fragility.",
+      "limitations": "May underrepresent private credit stress due to data latency.",
+      "links": {
+        "influences": ["global_stress_index", "decision_weather"],
+        "influenced_by": ["systemic_risk", "market_volatility", "capital_flow"]
+      }
+    },
+    {
+      "id": "capital_flow",
+      "name": "Capital Flow Index",
+      "domain": "finance",
+      "description": "Tracks cross-border capital allocation pressure and reversals.",
+      "formula": "CFI = 0.35*em_flow_reversal + 0.25*usd_funding_pressure + 0.20*sovereign_spread_widening + 0.20*reserve_drawdown",
+      "sources": [
+        { "name": "EPFR Flow Estimates", "type": "market", "url": null, "frequency": "weekly" },
+        { "name": "USD Funding Basis", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Sovereign Spread Monitor", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "FX Reserve Proxy", "type": "api", "url": "https://example.com/reserves", "frequency": "monthly" }
+      ],
+      "normalization": {
+        "method": "custom",
+        "params": { "tail_emphasis": true }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate capital withdrawal pressure and fragility in risk assets.",
+      "limitations": "Weekly and monthly flow data can hide intraday stress episodes.",
+      "links": {
+        "influences": ["systemic_risk", "global_stress_index"],
+        "influenced_by": ["growth_momentum", "geopolitical_tension"]
+      }
+    },
+    {
+      "id": "geopolitical_tension",
+      "name": "Geopolitical Tension Index",
+      "domain": "geopolitics",
+      "description": "Measures escalation intensity across conflicts, sanctions and security events.",
+      "formula": "GTI = 0.35*conflict_intensity + 0.25*sanctions_activity + 0.20*military_mobilization + 0.20*protest_disruption",
+      "sources": [
+        { "name": "Conflict Event Feeds", "type": "osint", "url": null, "frequency": "daily" },
+        { "name": "Sanctions Tracker", "type": "osint", "url": null, "frequency": "daily" },
+        { "name": "Military Movement Signals", "type": "osint", "url": null, "frequency": "daily" },
+        { "name": "Civil Unrest Datasets", "type": "osint", "url": null, "frequency": "daily" }
+      ],
+      "normalization": {
+        "method": "custom",
+        "params": { "event_decay_half_life_days": 14 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate elevated geopolitical escalation risk.",
+      "limitations": "OSINT coverage can be uneven by geography and language.",
+      "links": {
+        "influences": ["global_stress_index", "decision_weather", "supply_chain_pressure", "energy_stress"],
+        "influenced_by": []
+      }
+    },
+    {
+      "id": "global_stability",
+      "name": "Global Stability Score",
+      "domain": "geopolitics",
+      "description": "Represents system-level stability from institutional and conflict indicators.",
+      "formula": "GSS = 100 - (0.40*state_fragility + 0.30*conflict_spread + 0.30*policy_uncertainty)",
+      "sources": [
+        { "name": "State Fragility Signals", "type": "index", "url": null, "frequency": "monthly" },
+        { "name": "Conflict Expansion Monitor", "type": "osint", "url": null, "frequency": "daily" },
+        { "name": "Global Policy Uncertainty", "type": "index", "url": null, "frequency": "monthly" }
+      ],
+      "normalization": {
+        "method": "minmax",
+        "params": { "invert": false }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate stronger stability; sudden declines matter most.",
+      "limitations": "Monthly series can miss fast-moving regime shifts.",
+      "links": {
+        "influences": ["global_stress_index"],
+        "influenced_by": ["geopolitical_tension", "social_sentiment", "trust_stability"]
+      }
+    },
+    {
+      "id": "supply_chain_pressure",
+      "name": "Supply Chain Pressure Index",
+      "domain": "geopolitics",
+      "description": "Tracks global logistics constraints and shipping bottlenecks.",
+      "formula": "SCPI = 0.35*freight_rate_spike + 0.30*port_congestion + 0.20*supplier_delivery_delay + 0.15*customs_disruption",
+      "sources": [
+        { "name": "Freight Rate Indices", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Port Congestion Data", "type": "osint", "url": null, "frequency": "daily" },
+        { "name": "PMI Supplier Delivery", "type": "index", "url": null, "frequency": "monthly" },
+        { "name": "Customs Delay Feeds", "type": "osint", "url": null, "frequency": "weekly" }
+      ],
+      "normalization": {
+        "method": "percentile",
+        "params": { "lookback_days": 1825 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate stronger supply disruptions and pass-through risk.",
+      "limitations": "Some lane-level shipping data are proprietary or delayed.",
+      "links": {
+        "influences": ["inflation_pressure", "growth_momentum", "global_stress_index"],
+        "influenced_by": ["geopolitical_tension", "energy_stress"]
+      }
+    },
+    {
+      "id": "energy_stress",
+      "name": "Energy Stress Index",
+      "domain": "energy",
+      "description": "Measures stress in global energy markets from prices, inventories and volatility.",
+      "formula": "ESI = 0.30*oil_spike + 0.25*gas_spike + 0.20*power_volatility + 0.15*inventory_draw + 0.10*transport_risk",
+      "sources": [
+        { "name": "Crude Oil Benchmarks", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Natural Gas Benchmarks", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Power Market Volatility", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Strategic Inventory Data", "type": "api", "url": "https://example.com/inventory", "frequency": "weekly" }
+      ],
+      "normalization": {
+        "method": "zscore",
+        "params": { "clip_std": 3.5 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate broad energy stress with inflationary spillovers.",
+      "limitations": "Regional power market data can be noisy and thinly traded.",
+      "links": {
+        "influences": ["inflation_pressure", "global_stress_index", "decision_weather"],
+        "influenced_by": ["geopolitical_tension", "supply_chain_pressure"]
+      }
+    },
+    {
+      "id": "resource_availability",
+      "name": "Resource Availability Index",
+      "domain": "energy",
+      "description": "Tracks availability constraints in strategic commodities and food systems.",
+      "formula": "RAI = 0.30*metal_inventory_inverse + 0.30*food_supply_stress + 0.20*water_stress + 0.20*fertilizer_constraint",
+      "sources": [
+        { "name": "Base Metals Inventory", "type": "market", "url": null, "frequency": "daily" },
+        { "name": "Global Food Balance", "type": "index", "url": null, "frequency": "monthly" },
+        { "name": "Hydrology Stress Signals", "type": "osint", "url": null, "frequency": "weekly" },
+        { "name": "Fertilizer Price Index", "type": "market", "url": null, "frequency": "daily" }
+      ],
+      "normalization": {
+        "method": "custom",
+        "params": { "inventory_inverse": true }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate tighter access to strategic resources.",
+      "limitations": "Physical inventory transparency differs by commodity and region.",
+      "links": {
+        "influences": ["energy_stress", "inflation_pressure", "global_stress_index"],
+        "influenced_by": ["climate_impact", "geopolitical_tension"]
+      }
+    },
+    {
+      "id": "climate_impact",
+      "name": "Climate Impact Index",
+      "domain": "energy",
+      "description": "Quantifies near-term economic and infrastructure impact from climate anomalies.",
+      "formula": "CII = 0.30*temperature_anomaly + 0.25*extreme_event_frequency + 0.25*drought_flood_severity + 0.20*insured_loss_acceleration",
+      "sources": [
+        { "name": "Satellite Climate Anomalies", "type": "osint", "url": null, "frequency": "daily" },
+        { "name": "Extreme Weather Event Feed", "type": "osint", "url": null, "frequency": "daily" },
+        { "name": "Hydrology Risk Model", "type": "index", "url": null, "frequency": "weekly" },
+        { "name": "Insurance Loss Tracker", "type": "api", "url": "https://example.com/losses", "frequency": "monthly" }
+      ],
+      "normalization": {
+        "method": "percentile",
+        "params": { "lookback_days": 3650, "seasonally_adjusted": true }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate stronger climate-related disruption risk.",
+      "limitations": "Event attribution uncertainty remains high for some geographies.",
+      "links": {
+        "influences": ["resource_availability", "global_stress_index", "decision_weather"],
+        "influenced_by": []
+      }
+    },
+    {
+      "id": "social_sentiment",
+      "name": "Social Sentiment Index",
+      "domain": "society",
+      "description": "Measures aggregate social tone from multilingual public discourse.",
+      "formula": "SSI = 0.40*news_tone + 0.30*social_media_tone + 0.20*search_anxiety + 0.10*consumer_text_signals",
+      "sources": [
+        { "name": "News NLP Stream", "type": "text", "url": null, "frequency": "daily" },
+        { "name": "Social Media NLP Stream", "type": "text", "url": null, "frequency": "daily" },
+        { "name": "Search Trend Anxiety Terms", "type": "index", "url": null, "frequency": "daily" },
+        { "name": "Survey Free-Text", "type": "text", "url": null, "frequency": "weekly" }
+      ],
+      "normalization": {
+        "method": "custom",
+        "params": { "language_weighting": "population_weighted", "bot_filter": true }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate worsening sentiment and elevated social stress.",
+      "limitations": "Platform moderation shifts can bias observed sentiment.",
+      "links": {
+        "influences": ["trust_stability", "global_stress_index"],
+        "influenced_by": ["inflation_pressure", "geopolitical_tension"]
+      }
+    },
+    {
+      "id": "trust_stability",
+      "name": "Trust and Stability Index",
+      "domain": "society",
+      "description": "Tracks institutional trust and social cohesion under stress.",
+      "formula": "TSI = 0.35*institutional_trust_inverse + 0.30*policy_uncertainty + 0.20*protest_intensity + 0.15*misinformation_velocity",
+      "sources": [
+        { "name": "Institutional Trust Polls", "type": "api", "url": "https://example.com/trust", "frequency": "monthly" },
+        { "name": "Policy Uncertainty Composite", "type": "index", "url": null, "frequency": "monthly" },
+        { "name": "Protest Event Signals", "type": "osint", "url": null, "frequency": "daily" },
+        { "name": "Misinformation Dynamics", "type": "text", "url": null, "frequency": "daily" }
+      ],
+      "normalization": {
+        "method": "percentile",
+        "params": { "lookback_days": 2555 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate weaker trust and more brittle social stability.",
+      "limitations": "Polling and text signals are sensitive to sampling and language coverage.",
+      "links": {
+        "influences": ["global_stability", "global_stress_index"],
+        "influenced_by": ["social_sentiment", "ai_disruption"]
+      }
+    },
+    {
+      "id": "ai_disruption",
+      "name": "AI Disruption Index",
+      "domain": "society",
+      "description": "Measures transition stress from rapid AI deployment in labor and institutions.",
+      "formula": "ADI = 0.35*task_automation_pressure + 0.25*skill_mismatch + 0.20*regulatory_gap + 0.20*adoption_velocity",
+      "sources": [
+        { "name": "Occupation Task Exposure", "type": "index", "url": null, "frequency": "quarterly" },
+        { "name": "AI Job Posting Shift", "type": "api", "url": "https://example.com/jobs", "frequency": "monthly" },
+        { "name": "AI Regulation Tracker", "type": "osint", "url": null, "frequency": "weekly" },
+        { "name": "Enterprise AI Adoption Survey", "type": "api", "url": "https://example.com/adoption", "frequency": "quarterly" }
+      ],
+      "normalization": {
+        "method": "custom",
+        "params": { "sector_weighting": "gdp_weighted", "lag_correction": true }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate stronger transition pressure from AI adoption.",
+      "limitations": "High uncertainty in forward-looking productivity and labor effects.",
+      "links": {
+        "influences": ["trust_stability", "decision_weather"],
+        "influenced_by": ["innovation_momentum"]
+      }
+    },
+    {
+      "id": "innovation_momentum",
+      "name": "Innovation Momentum",
+      "domain": "society",
+      "description": "Measures velocity and quality of innovation activity across sectors.",
+      "formula": "IM = 0.30*rd_growth + 0.25*patent_quality + 0.25*startup_funding_health + 0.20*technology_diffusion",
+      "sources": [
+        { "name": "R&D Spending Growth", "type": "api", "url": "https://example.com/rd", "frequency": "quarterly" },
+        { "name": "Patent Quality Index", "type": "index", "url": null, "frequency": "monthly" },
+        { "name": "Startup Funding Monitor", "type": "market", "url": null, "frequency": "monthly" },
+        { "name": "Technology Adoption Curves", "type": "index", "url": null, "frequency": "monthly" }
+      ],
+      "normalization": {
+        "method": "minmax",
+        "params": { "lookback_days": 3650 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate healthier innovation throughput and adaptation capacity.",
+      "limitations": "Funding cycles may distort real innovation quality.",
+      "links": {
+        "influences": ["growth_momentum", "decision_weather"],
+        "influenced_by": []
+      }
+    },
+    {
+      "id": "global_stress_index",
+      "name": "Global Stress Index",
+      "domain": "meta",
+      "description": "Aggregates domain-level stress into a single global stress measure.",
+      "formula": "GSI = 0.22*economy + 0.24*finance + 0.22*geopolitics + 0.17*energy + 0.15*society",
+      "sources": [
+        { "name": "Domain Composite Scores", "type": "index", "url": null, "frequency": "daily" }
+      ],
+      "normalization": {
+        "method": "custom",
+        "params": { "weighted_blend": true, "scale_min": 0, "scale_max": 100 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate broader and deeper global systemic stress.",
+      "limitations": "Any weighting scheme embeds editorial assumptions.",
+      "links": {
+        "influences": ["decision_weather"],
+        "influenced_by": [
+          "inflation_pressure",
+          "consumer_stress",
+          "job_market_tightness",
+          "growth_momentum",
+          "systemic_risk",
+          "market_volatility",
+          "financial_stress",
+          "capital_flow",
+          "geopolitical_tension",
+          "global_stability",
+          "supply_chain_pressure",
+          "energy_stress",
+          "resource_availability",
+          "climate_impact",
+          "social_sentiment",
+          "trust_stability",
+          "ai_disruption",
+          "innovation_momentum"
+        ]
+      }
+    },
+    {
+      "id": "decision_weather",
+      "name": "Decision Weather Index",
+      "domain": "meta",
+      "description": "Estimates decision environment quality by combining stress and uncertainty penalties.",
+      "formula": "DWI = clamp(100 - (0.70*GSI + 0.30*volatility_penalty), 0, 100)",
+      "sources": [
+        { "name": "Global Stress Index", "type": "index", "url": null, "frequency": "daily" },
+        { "name": "Cross-Domain Volatility Penalty", "type": "index", "url": null, "frequency": "daily" }
+      ],
+      "normalization": {
+        "method": "custom",
+        "params": { "invert_scale": true, "scale_min": 0, "scale_max": 100 }
+      },
+      "status_logic": {
+        "green": { "min": 0, "max": 40 },
+        "yellow": { "min": 40, "max": 70 },
+        "red": { "min": 70, "max": 100 }
+      },
+      "trend_windows": ["7d", "30d", "90d"],
+      "interpretation": "Higher values indicate tougher decisions under uncertainty and volatility.",
+      "limitations": "Composite does not capture every domain-specific tail risk.",
+      "links": {
+        "influences": [],
+        "influenced_by": ["global_stress_index", "market_volatility", "geopolitical_tension"]
+      }
+    }
+  ]
+}

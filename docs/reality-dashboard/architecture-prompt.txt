@@ -1,0 +1,83 @@
+System name: Reality Dashboard
+
+Cel:
+Zbudowac system orientacji w rzeczywistosci, ktory:
+- pobiera dane z wielu zrodel (API, rynki, OSINT),
+- przetwarza je automatycznie,
+- buduje 20 wskaznikow opisujacych stan swiata,
+- agreguje je do Global Stress Index (GSI) i Decision Weather Index (DWI),
+- udostepnia dane przez API,
+- prezentuje dane w dashboardzie webowym,
+- integruje sie z radiem (live + replay),
+- umozliwia kontekstowe komentarze przypiete do wskaznikow.
+
+Wymagane moduly:
+1) RAW DATA INGESTION
+   - harmonogramowane pobieranie danych z zewnetrznych API i zrodel:
+     - makroekonomia (CPI, PPI, PMI, bezrobocie, place),
+     - rynki finansowe (VIX, MOVE, credit spreads, CDS, FX vol, surowce),
+     - geopolityka (konflikty, sankcje, ruchy wojsk, protesty),
+     - lancuchy dostaw (shipping, port congestion, delivery times),
+     - energia i zasoby (oil, gas, metals, food),
+     - spoleczenstwo i technologia (sentiment, zaufanie, AI, innowacje).
+   - obsluga bledow, retry, logowanie.
+
+2) ETL / DATA PIPELINE
+   - czyszczenie, walidacja i normalizacja danych,
+   - transformacje do wspolnego formatu,
+   - zapis do bazy danych (warstwy: RAW, CLEAN, NORMALIZED).
+
+3) INDICATOR ENGINE
+   - liczenie 20 wskaznikow domenowych (ekonomia, finanse, geopolityka, energia, spoleczenstwo/technologia),
+   - liczenie GSI,
+   - liczenie DWI,
+   - liczenie trendow (7d, 30d, 90d),
+   - liczenie zmiennosci,
+   - przypisywanie statusow (green/yellow/red),
+   - generowanie alertow.
+
+4) DATA API
+   - REST API:
+     - GET /indicators
+     - GET /indicators/{id}
+     - GET /gsi
+     - GET /decision-weather
+     - GET /domains
+     - GET /indicators/{id}/history
+   - WebSocket:
+     - kanal push zmian wskaznikow,
+     - kanal eventow radia (highlight wskaznikow).
+
+5) RADIO ENGINE
+   - streaming audio (HLS lub podobny),
+   - obsluga audycji live i replay,
+   - mapowanie timestampow audio na wskazniki (eventy highlight),
+   - integracja z frontendem (player + highlight kafli).
+
+6) SOCIAL LAYER
+   - komentarze przypiete do konkretnego wskaznika,
+   - moderacja algorytmiczna (dlugosc, ton, spam),
+   - system reputacji uzytkownikow oparty na trafnosci komentarzy,
+   - brak globalnego feedu, brak lajkow, brak follow.
+
+Architektura techniczna (propozycja):
+- Backend: Python (FastAPI lub podobny), kontenery.
+- ETL: serverless functions / cron jobs.
+- Baza danych: PostgreSQL (wskazniki, komentarze, uzytkownicy).
+- Cache / eventy: Redis.
+- Storage: obiektowy (audio, logi).
+- Frontend: Next.js / React.
+- Streaming audio: HLS / Icecast / media service.
+- API Gateway + CDN.
+
+Wymagania niefunkcjonalne:
+- skalowalnosc (autoscaling backendu),
+- monitoring (metrics + logs),
+- bezpieczenstwo (OAuth2, rate limiting),
+- wysoka dostepnosc (99.9%+),
+- audyt operacji (logi ETL, bledy, alerty).
+
+Zaprojektuj infrastrukture chmurowa, ktora:
+- wspiera powyzsze moduly,
+- umozliwia latwe dodawanie nowych wskaznikow,
+- pozwala na rozbudowe o B2B API i workspace'y zespolowe w przyszlosci.
