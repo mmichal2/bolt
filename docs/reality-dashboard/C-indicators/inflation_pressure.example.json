@@ -1,0 +1,59 @@
+{
+  "id": "inflation_pressure",
+  "name": "Inflation Pressure Index",
+  "domain": "economy",
+  "description": "Measures current inflation pressure in the global economy.",
+  "formula": "IPI = 0.30*CPI_dev + 0.20*PPI_dev + 0.20*InflationExpectations + 0.20*CommodityInflation + 0.10*WagePressure",
+  "sources": [
+    {
+      "name": "Consumer Price Index",
+      "type": "api",
+      "url": "https://example.org/cpi",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Producer Price Index",
+      "type": "api",
+      "url": "https://example.org/ppi",
+      "frequency": "monthly"
+    },
+    {
+      "name": "Inflation expectations",
+      "type": "market",
+      "url": null,
+      "frequency": "daily"
+    },
+    {
+      "name": "Commodity basket",
+      "type": "market",
+      "url": null,
+      "frequency": "daily"
+    },
+    {
+      "name": "Wage growth",
+      "type": "api",
+      "url": "https://example.org/wages",
+      "frequency": "monthly"
+    }
+  ],
+  "normalization": {
+    "method": "custom",
+    "params": {
+      "target_inflation": 2.0,
+      "scale_min": 0,
+      "scale_max": 100
+    }
+  },
+  "status_logic": {
+    "green": { "min": 0, "max": 40 },
+    "yellow": { "min": 40, "max": 70 },
+    "red": { "min": 70, "max": 100 }
+  },
+  "trend_windows": ["7d", "30d", "90d"],
+  "interpretation": "Higher values imply increasing inflation pressure and tighter policy risk.",
+  "limitations": "Lagging macro releases and country-level comparability can distort near-term readings.",
+  "links": {
+    "influences": ["global_stress_index", "decision_weather", "consumer_stress"],
+    "influenced_by": []
+  }
+}

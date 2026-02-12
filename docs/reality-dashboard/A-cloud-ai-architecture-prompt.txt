@@ -1,0 +1,83 @@
+System name: Reality Dashboard
+
+Goal:
+Build an automated world-orientation platform that:
+- ingests data from multiple source classes (APIs, markets, OSINT),
+- processes data automatically,
+- computes 20 indicators that describe global conditions,
+- aggregates them into Global Stress Index (GSI) and Decision Weather Index (DWI),
+- serves data via API,
+- presents it in a web dashboard,
+- integrates with radio (live + replay),
+- supports context comments attached to indicators.
+
+Required modules:
+
+1) RAW DATA INGESTION
+   - scheduled ingestion from external APIs and source feeds:
+     - macroeconomy (CPI, PPI, PMI, unemployment, wages),
+     - financial markets (VIX, MOVE, credit spreads, CDS, FX vol, commodities),
+     - geopolitics (conflicts, sanctions, troop movement, protests),
+     - supply chain (shipping, port congestion, delivery times),
+     - energy/resources (oil, gas, metals, food),
+     - social/technology (sentiment, trust, AI, innovation).
+   - include retries, error handling, and logging.
+
+2) ETL / DATA PIPELINE
+   - cleaning, validation, normalization,
+   - transformation into unified schema,
+   - storage in layered tables: RAW, CLEAN, NORMALIZED.
+
+3) INDICATOR ENGINE
+   - compute 20 domain indicators (economy, finance, geopolitics, energy, society/technology),
+   - compute Global Stress Index (GSI),
+   - compute Decision Weather Index (DWI),
+   - compute trends (7d, 30d, 90d),
+   - compute volatility and statuses (green/yellow/red),
+   - generate alerts.
+
+4) DATA API
+   - REST endpoints:
+     - GET /api/v1/indicators
+     - GET /api/v1/indicators/{id}
+     - GET /api/v1/indicators/{id}/history
+     - GET /api/v1/gsi
+     - GET /api/v1/decision-weather
+     - GET /api/v1/domains
+   - WebSocket channels:
+     - indicator updates,
+     - radio highlight events.
+
+5) RADIO ENGINE
+   - audio streaming (HLS or equivalent),
+   - live + replay handling,
+   - timestamp-to-indicator highlight mapping,
+   - frontend integration (player + tile highlights).
+
+6) SOCIAL LAYER
+   - comments attached to specific indicators,
+   - algorithmic moderation (tone, length, spam checks),
+   - reputation scoring based on comment quality,
+   - no global feed, no likes, no follow graph.
+
+Technical architecture suggestion:
+- Backend: Python/FastAPI in containers.
+- ETL: scheduled jobs (cron/serverless).
+- Database: PostgreSQL.
+- Cache + pub/sub: Redis.
+- Object storage: audio, logs, snapshots.
+- Frontend: Next.js/React.
+- Audio streaming: HLS/Icecast/managed media service.
+- API Gateway + CDN in front.
+
+Non-functional requirements:
+- scalability (horizontal autoscaling),
+- monitoring (metrics + logs + alerting),
+- security (OAuth2, rate limiting, audit logs),
+- availability (99.9%+ target),
+- operational traceability (ETL logs, incident events).
+
+Design cloud infrastructure that:
+- supports the above modules end-to-end,
+- enables easy addition of new indicators,
+- allows future extension into B2B API and team workspaces.
