@@ -1,53 +1,56 @@
-# Zanim zgasło światło (Before the Light Went Out)
+# Aplikacja Wellbeing
 
-An interactive 3D experience exploring the journey of light and consciousness through 12 immersive scenes, from darkness to rebirth.
+Spokojna aplikacja oddechowa zaprojektowana wokol obecnosci, ciszy i minimalizmu.
 
-## Overview
+## Intencja produktu
 
-This project is an interactive art installation that takes viewers on a contemplative journey through:
-- Cosmic birth and evolution
-- The emergence of matter and life
-- Human consciousness
-- The passage of time
-- Return to silence
+Aplikacja pomaga wracac do chwili obecnej bez presji:
 
-Built with React Three Fiber, Framer Motion, and Three.js.
+- swiadomy oddech
+- spokojna animacja
+- neutralny jezyk
+- brak ocen, streakow i gamifikacji
 
-## Features
+## Co zawiera MVP
 
-- 12 unique interactive 3D scenes
-- Mouse-responsive light and particle systems
-- Smooth transitions between scenes
-- Bilingual text (Polish/English)
-- Keyboard navigation (Arrow keys or Space)
-- Cinematic atmosphere with procedural effects
+- ekran powitania bez tekstu (dotyk przechodzi dalej)
+- ekran glowny z cyfrowym zegarem oddechu
+- sesja oddechowa skupiona tylko na oddechu, animacji i dzwieku
+- ekran domkniecia sesji (bez podsumowan produktywnosci)
+- ustawienia z domyslnym rytmem, wygladem i dostepnoscia
 
-## Scene Flow
+## Oddech
 
-1. **Ciemność (Darkness)** - The void before creation
-2. **Narodziny światła (Light Birth)** - First light emerges
-3. **Materia (Matter Birth)** - Cosmic dust forms galaxies
-4. **Planeta (Planet)** - Earth takes shape
-5. **Życie (Life)** - Organic rhythm and breath
-6. **Czas (Time)** - Spiraling evolution
-7. **Człowiek (Human)** - Consciousness awakens
-8. **Sekunda (Second)** - Frozen moment
-9. **Zanik (Fade)** - Dissolution
-10. **Odbicie (Reflection)** - Self-awareness
-11. **Cisza (Silence)** - Return to peace
-12. **Epilog (Epilogue)** - Final breath
+- fazy: wdech, opcjonalna pauza, wydech, opcjonalna pauza
+- domyslny rytm: **4-6**
+- domyslny czas sesji: **3 min**
+- mozliwosc tworzenia i zapisywania wlasnych presetow
 
-## Technologies
+## Dzwieki natury
 
-- **React 19** with TypeScript
-- **Three.js** via React Three Fiber
-- **Framer Motion** for transitions
-- **Tailwind CSS** for styling
-- **Tone.js** for audio (prepared but not yet integrated)
-- **Vite** for build tooling
+- Cisza (domyslna)
+- Deszcz
+- Fale
+- Las
+- Wiatr
+- Ogien
 
-## Controls
+Kazdy dzwiek ma plynny fade-in / fade-out i osobna regulacje glosnosci.
 
-- **Click** or **Space** - Next scene
-- **Left Arrow** - Previous scene
-- **Mouse movement** - Interact with light and particles
+## Offline
+
+Projekt zawiera prosty service worker i manifest PWA, dzieki czemu aplikacja moze dzialac offline po wczytaniu.
+
+## Uruchomienie
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+npm run lint
+```
