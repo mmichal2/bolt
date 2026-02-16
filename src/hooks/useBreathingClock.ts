@@ -73,7 +73,7 @@ export function useBreathingClock(
 ): BreathClockState {
   const phases = useMemo(
     () => buildPhases(preset),
-    [preset.exhale, preset.holdIn, preset.holdOut, preset.inhale],
+    [preset],
   )
   const [clockState, setClockState] = useState({ phaseIndex: 0, elapsed: 0 })
 
